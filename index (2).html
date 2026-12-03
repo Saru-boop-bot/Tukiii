@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>আফরিনের জন্য</title>
+  <style>
+    body { margin: 0; font-family: sans-serif; text-align: center; background: linear-gradient(#ffe0f0, #fff7d6); min-height: 100vh; }
+    #box { padding: 90px 20px; }
+    .big { font-size: 64px; }
+    h1 { color: #c2185b; font-size: 30px; }
+    p { font-size: 22px; color: #333; line-height: 1.8; }
+    button { font-size: 20px; padding: 12px 30px; margin-top: 25px; border: none; border-radius: 30px; background: #e91e63; color: white; }
+    #count { margin-top: 30px; font-size: 14px; color: #888; }
+  </style>
+</head>
+<body>
+  <div id="box"></div>
+  <div id="count"></div>
+
+  <script>
+    // প্রতিটা লাইন = একটা পেজ: [ইমোজি, শিরোনাম, লেখা, বোতামের নাম]
+    // শেষ পেজের বোতাম ফাঁকা রাখলে বোতাম আসবে না।
+    var pages = [
+      ["🎁", "আফরিন, একটা সারপ্রাইজ আছে!", "", "খুলে দেখো 👀"],
+      ["🤔", "দাঁড়াও, এত তাড়া কীসের?"," একটু ধৈর্য ধরো।", "আচ্ছা"],
+      ["😜", "ধৈর্য কি আছে তোমার?", "সত্যি করে বলো তো।", "একটু আছে"],
+      ["🙄", "হুম, বুঝলাম...", "তাহলে আরও কয়েকটা পেজ দেখতে হবে।", "ঠিক আছে"],
+      ["🎈", "এই তো শুরু!", "সারপ্রাইজ কাছেই আছে।", "পরের পেজ"],
+      ["🍫", "একটু মিষ্টি খাবে?", "সারপ্রাইজ মিষ্টির চেয়েও মিষ্টি।", "আরও চাই"],
+      ["⏳", "আর একটু...", "অর্ধেক পথ পার হয়ে গেছি।", "চলো"],
+      ["🐢", "কচ্ছপের মতো ধীরে চলছি", "কিন্তু ঠিক পৌঁছে যাব।", "জোরে চলো"],
+      ["🚀", "ঠিক আছে, স্পিড বাড়াই!", "শক্ত করে ধরে থাকো।", "ধরেছি"],
+      ["🤫", "চুপ, কাউকে বলো না!", "এটা শুধু তোমার জন্য।", "বলব না"],
+      ["👀", "কেউ দেখছে না তো?", "চারদিকে একবার দেখে নাও।", "কেউ নেই"],
+      ["🥁", "ড্রামরোল...", "দ্রুম দ্রুম দ্রুম!", "আরও জোরে"],
+      ["🎉", "প্রায় এসে গেছি!", "আর মাত্র দুটো পেজ বাকি।", "সত্যি?"],
+      ["✨", "সত্যি বলছি!", "পরের পেজেই সারপ্রাইজ। রেডি তো?", "হ্যাঁ, রেডি!"],
+      ["💌", "তোমার জন্য", "আফরিন, তুমি আমার খুব ভালো একজন বন্ধু।সবসময় এভাবেই হাসিখুশি থেকো, আর বন্ধুত্বটা ধরে রেখো।<br>🌸<br><br><b>— Saru</b>", ""]
+  
+];
+    var i = 0;
+    function show() {
+      var p = pages[i];
+      var html = '<div class="big">' + p[0] + '</div><h1>' + p[1] + '</h1>';
+      if (p[2]) { html += '<p>' + p[2] + '</p>'; }
+      if (p[3]) { html += '<button onclick="next()">' + p[3] + '</button>'; }
+      document.getElementById('box').innerHTML = html;
+      document.getElementById('count').innerText = (i + 1) + ' / ' + pages.length;
+      window.scrollTo(0, 0);
+    }
+
+    function next() {
+      if (i < pages.length - 1) { i++; show(); }
+    }
+
+    show();
+  </script>
+</body>
+</html>
